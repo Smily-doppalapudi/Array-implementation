@@ -1,0 +1,47 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    // Define the given 3x3 matrix
+    int matrix[3][3] = {
+        {0, 2, 4},
+        {0, 5, 3},
+        {0, 0, 1}
+    };
+
+    // Calculate number of non-zero elements
+    int nonZero = 0;
+    for (int i = 0; i < 3; i++)
+        for (int j = 0; j < 3; j++)
+            if (matrix[i][j] != 0)
+                nonZero++;
+
+    // Create the sparse matrix array: 3 rows (row idx, col idx, value), columns = #nonZero
+    int sparse[3][nonZero];
+    int k = 0;
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 3; j++) {
+            if (matrix[i][j] != 0) {
+                sparse[0][k] = i;
+                sparse[1][k] = j;
+                sparse[2][k] = matrix[i][j];
+                k++;
+            }
+        }
+    }
+
+    // Print the original matrix
+    cout << "Original Matrix:" << endl;
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 3; j++)
+            cout << matrix[i][j] << " ";
+        cout << endl;
+    }
+
+    // Print the sparse representation
+    cout << "\nSparse Matrix Representation (row col value):" << endl;
+    for (int i = 0; i < nonZero; i++)
+        cout << sparse[0][i] << " " << sparse[1][i] << " " << sparse[2][i] << endl;
+
+    return 0;
+}
